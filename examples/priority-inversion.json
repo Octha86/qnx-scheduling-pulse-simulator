@@ -1,0 +1,60 @@
+{
+  "name": "Priority inversion (mutex)",
+  "duration": 40,
+  "threads": [
+    {
+      "name": "low_logger",
+      "priority": 10,
+      "arrival": 0,
+      "program": [
+        {
+          "op": "lock",
+          "mutex": "bus"
+        },
+        {
+          "op": "cpu",
+          "ticks": 8
+        },
+        {
+          "op": "unlock",
+          "mutex": "bus"
+        },
+        {
+          "op": "cpu",
+          "ticks": 2
+        }
+      ]
+    },
+    {
+      "name": "mid_worker",
+      "priority": 20,
+      "arrival": 2,
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 10
+        }
+      ]
+    },
+    {
+      "name": "high_control",
+      "priority": 30,
+      "arrival": 3,
+      "deadline": 12,
+      "program": [
+        {
+          "op": "lock",
+          "mutex": "bus"
+        },
+        {
+          "op": "cpu",
+          "ticks": 3
+        },
+        {
+          "op": "unlock",
+          "mutex": "bus"
+        }
+      ]
+    }
+  ]
+}

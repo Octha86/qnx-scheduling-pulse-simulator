@@ -1,0 +1,77 @@
+{
+  "name": "Pulse timer waking a server",
+  "duration": 40,
+  "threads": [
+    {
+      "name": "timer_isr",
+      "priority": 40,
+      "program": [
+        {
+          "op": "sleep",
+          "ticks": 5
+        },
+        {
+          "op": "send_pulse",
+          "channel": "ctrl",
+          "code": 1,
+          "value": 100,
+          "priority": 35
+        },
+        {
+          "op": "sleep",
+          "ticks": 10
+        },
+        {
+          "op": "send_pulse",
+          "channel": "ctrl",
+          "code": 1,
+          "value": 101,
+          "priority": 35
+        },
+        {
+          "op": "cpu",
+          "ticks": 1
+        }
+      ]
+    },
+    {
+      "name": "controller",
+      "priority": 15,
+      "program": [
+        {
+          "op": "receive",
+          "channel": "ctrl"
+        },
+        {
+          "op": "cpu",
+          "ticks": 3
+        },
+        {
+          "op": "clear_boost"
+        },
+        {
+          "op": "receive",
+          "channel": "ctrl"
+        },
+        {
+          "op": "cpu",
+          "ticks": 3
+        },
+        {
+          "op": "clear_boost"
+        }
+      ]
+    },
+    {
+      "name": "ui",
+      "priority": 20,
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 30
+        }
+      ],
+      "arrival": 1
+    }
+  ]
+}

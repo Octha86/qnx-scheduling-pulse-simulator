@@ -1,0 +1,49 @@
+{
+  "name": "Message priority inheritance",
+  "duration": 40,
+  "threads": [
+    {
+      "name": "server",
+      "priority": 10,
+      "program": [
+        {
+          "op": "receive_message"
+        },
+        {
+          "op": "cpu",
+          "ticks": 6
+        },
+        {
+          "op": "reply"
+        }
+      ]
+    },
+    {
+      "name": "client_high",
+      "priority": 30,
+      "arrival": 2,
+      "deadline": 12,
+      "program": [
+        {
+          "op": "send_message",
+          "to": "server"
+        },
+        {
+          "op": "cpu",
+          "ticks": 2
+        }
+      ]
+    },
+    {
+      "name": "mid_noise",
+      "priority": 20,
+      "arrival": 3,
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 12
+        }
+      ]
+    }
+  ]
+}

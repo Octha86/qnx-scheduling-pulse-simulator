@@ -1,0 +1,50 @@
+{
+  "name": "FIFO vs round-robin at equal priority",
+  "duration": 30,
+  "threads": [
+    {
+      "name": "fifo_a",
+      "priority": 15,
+      "policy": "FIFO",
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 6
+        }
+      ]
+    },
+    {
+      "name": "fifo_b",
+      "priority": 15,
+      "policy": "FIFO",
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 6
+        }
+      ]
+    },
+    {
+      "name": "rr_a",
+      "priority": 25,
+      "policy": "RR",
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 9
+        }
+      ]
+    },
+    {
+      "name": "rr_b",
+      "priority": 25,
+      "policy": "RR",
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 9
+        }
+      ]
+    }
+  ]
+}

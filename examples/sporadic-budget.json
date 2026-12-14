@@ -1,0 +1,43 @@
+{
+  "name": "Sporadic server budget",
+  "duration": 40,
+  "threads": [
+    {
+      "name": "bursty_codec",
+      "priority": 30,
+      "policy": "SPORADIC",
+      "budget": 4,
+      "replenish": 16,
+      "low_priority": 5,
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 14
+        }
+      ]
+    },
+    {
+      "name": "control",
+      "priority": 20,
+      "arrival": 1,
+      "period": 12,
+      "deadline": 6,
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 3
+        }
+      ]
+    },
+    {
+      "name": "background",
+      "priority": 10,
+      "program": [
+        {
+          "op": "cpu",
+          "ticks": 30
+        }
+      ]
+    }
+  ]
+}
