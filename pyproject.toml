@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnx-simulator"
+version = "0.1.0"
+description = "Host-side simulator of QNX Neutrino thread scheduling and pulses, with codelab"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+qnxsim = "qnx_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
